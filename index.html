@@ -345,7 +345,7 @@ button,input{font:inherit}.topbar{height:46px;display:flex;align-items:center;ju
   selectedFile=file;croppedDataUrl=null;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);cropSource.onload=()=>{cropPanel.style.display='block';preview.style.display='none';fields.style.display='none';submit.style.display='none';cropLeft=0;layoutCrop();requestAnimationFrame(()=>cropStage.scrollIntoView({behavior:'smooth',block:'center'}));};cropSource.src=previewUrl;fileName.textContent=file.name;status.style.display='none';activateStep(1);
  }
  input.addEventListener('change',()=>showFile(input.files[0]));
- ['dragenter','dragover'].forEach(evt=>zone.addEventListener(evt,e=>{e.preventDefault();zone.classList.add('dragover');}));
+ ['dragenter','dragover'].forEach(evĥt=>zone.addEventListener(evt,e=>{e.preventDefault();zone.classList.add('dragover');}));
  ['dragleave','drop'].forEach(evt=>zone.addEventListener(evt,e=>{e.preventDefault();zone.classList.remove('dragover');}));
  zone.addEventListener('drop',e=>showFile(e.dataTransfer.files[0]));
  window.addEventListener('resize',()=>{if(cropPanel.style.display==='block'&&cropSource.naturalWidth)layoutCrop();});
