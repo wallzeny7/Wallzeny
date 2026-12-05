@@ -298,7 +298,63 @@ button,input{font:inherit}.topbar{height:46px;display:flex;align-items:center;ju
 </nav>
 <script>function filterCategories(){const q=document.querySelector("#search").value.trim().toLowerCase();document.querySelectorAll(".cat").forEach(c=>c.style.display=(!q||c.dataset.name.includes(q))?"block":"none");document.querySelector("#categories").scrollIntoView({behavior:"smooth",block:"start"});}
 
-(function(){
+(function(){ const supabaseClient = window.supabase.createClient(
+    'https://niwtpwiyeopgpkdgvebj.supabase.co',
+      'sb_publishable_3LMuJf3RJSTbwMIicMVITw_f_GelDQu'
+       );
+ const authBox=document.createElement('section');
+  authBox.id='wallzeny-auth';
+   authBox.innerHTML=`
+    <details>
+     <summary>MEMBER ACCESS · LOGIN / REGISTER</summary>
+      <div class="wz-auth-inner">
+       <input id="wz-email" type="email" placeholder="Email address">
+        <input id="wz-password" type="password" placeholder="Password (min. 6 characters)">
+         <div class="wz-auth-buttons">
+          <button id="wz-register" type="button">REGISTER</button>
+           <button id="wz-login" type="button">LOGIN</button>
+            </div>
+             <p id="wz-auth-message"></p>
+              <button id="wz-logout" type="button" hidden>LOG OUT</button>
+               </div>
+                </details>`;
+                 const authStyle=document.createElement('style');
+                  authStyle.textContent=`
+                   #wallzeny-auth{padding:14px;background:#fff;color:#222;border-bottom:1px solid #ddd;font-family:Arial,sans-serif}
+                    #wallzeny-auth summary{cursor:pointer;font-size:13px;font-weight:bold;letter-spacing:1px}
+                     .wz-auth-inner{max-width:420px;padding-top:14px}
+                      .wz-auth-inner input{box-sizing:border-box;width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+                       .wz-auth-buttons{display:flex;gap:8px;margin-top:8px}
+                        .wz-auth-inner button{padding:11px 16px;border:0;border-radius:8px;background:#a5d900;color:#172000;font-weight:bold}
+                         #wz-auth-message{font-size:13px;overflow-wrap:anywhere}
+                          `;
+                           document.head.append(authStyle);
+                            document.body.prepend(authBox);
+                             const authMessage=document.getElementById('wz-auth-message');
+                              const emailField=document.getElementById('wz-email');
+                               const passwordField=document.getElementById('wz-password');
+                                async function refreshAuth(){
+                                  const {data:{session}}=await supabaseClient.auth.getSession();
+                                    authMessage.textContent=session?'SIGNED IN: '+session.user.email:'Not signed in';
+                                      document.getElementById('wz-logout').hidden=!session;
+                                       }
+                                        document.getElementById('wz-register').onclick=async()=>{
+                                          const {data,error}=await supabaseClient.auth.signUp({email:emailField.value.trim(),password:passwordField.value});
+                                            authMessage.textContent=error?error.message:(data.session?'Registration successful!':'Check your email to confirm registration.');
+                                              await refreshAuth();
+                                               };
+                                                document.getElementById('wz-login').onclick=async()=>{
+                                                  const {error}=await supabaseClient.auth.signInWithPassword({email:emailField.value.trim(),password:passwordField.value});
+                                                    authMessage.textContent=error?error.message:'Login successful!';
+                                                      await refreshAuth();
+                                                       };
+                                                        document.getElementById('wz-logout').onclick=async()=>{
+                                                          const {error}=await supabaseClient.auth.signOut();
+                                                            authMessage.textContent=error?error.message:'You are signed out.';
+                                                              await refreshAuth();
+                                                               };
+                                                                supabaseClient.auth.onAuthStateChange(()=>refreshAuth());
+                                                                 refreshAuth();
  const input=document.getElementById('wallpaperFile'),zone=document.getElementById('dropzone'),preview=document.getElementById('uploadPreview'),img=document.getElementById('previewImage'),fileName=document.getElementById('uploadFileName'),form=document.getElementById('wallpaperUploadForm'),status=document.getElementById('uploadStatus'),fields=document.getElementById('uploadFields'),submit=document.getElementById('uploadSubmit');
  const keywordInput=document.getElementById('keywordInput'),keywordBox=document.getElementById('keywordBox'),keywordCount=document.getElementById('keywordCount');
  const categoryTrigger=document.getElementById('categoryTrigger'),categoryMenu=document.getElementById('categoryMenu'),categoryValue=document.getElementById('categoryValue'),categoryHidden=document.getElementById('wallpaperCategory');
